@@ -46,21 +46,17 @@ class CreateServerService:
         Regras de criação:
         - Crie categorias bem organizadas e coerentes com o tema.
         - Crie canais úteis, relevantes e atraentes.
-        - Separam-se categorias usando divisórias: {dto.divisorias_canais or "sem divisórias"}: caso seja definido os nomes das categorias devem ser assim <divisoria> <nome da categoria>.
-        - Separam-se canais usando divisórias: {dto.divisorias_categorias or "sem divisórias"}: caso seja definido os nomes do canais devem ser assim <divisoria> <nome do canal>.
-        - Usar emojis nos nomes dos canais: {dto.usar_emoji}. Se "True", escolha emojis esteticamente bonitos e relevantes ao tema.
+        - Se {dto.usar_emoji} for "True", escolha emojis esteticamente bonitos e relevantes ao tema.
         - Evite canais vazios ou sem propósito; tudo deve parecer profissional.
         - O design deve ser chamativo, bonito e com estética moderna de servidores grandes.
+        
+        IMPORTANTE:
+        - os nomes de categoria/canais devem conter apenas letras e numeros
 
         Ao final, apresente tudo em **formato organizadinho**, como:
 
-        [NOME DA CATEGORIA]
-        - #{dto.divisorias_canais or ""} canal-1
-        - #{dto.divisorias_canais or ""} canal-2
-
         Se quiser, adicione pequenos detalhes extras que deixem o servidor mais premium.
 
-        Responda apenas com a estrutura do servidor, sem explicações adicionais.
         """
         )
 
@@ -68,7 +64,7 @@ class CreateServerService:
             return False
 
         await self.exclude_all_channels(guild)
-        await self.create_channels(guild, response.output)
+        await self.create_channels(guild, response.output, dto)
 
         return True
 
@@ -76,20 +72,25 @@ class CreateServerService:
         self,
         guild: d.Guild,
         servidor: Servidor,
+        create_dto: CreateServerDto,
     ):
         for categoria in servidor.categorias:
+            categoria.separador = create_dto.divisorias_categorias or ""
+
             created_category = await guild.create_category(
-                name=categoria.nome,
+                name=categoria.get_category_name(),
             )
             for canal in categoria.canais:
+                canal.separador = create_dto.divisorias_canais or ""
+
                 if canal.tipo == ChannelType.TEXT:
                     await created_category.create_text_channel(
-                        name=canal.nome,
+                        name=canal.get_channel_name(),
                     )
 
                 elif canal.tipo == ChannelType.VOICE:
                     await created_category.create_voice_channel(
-                        name=canal.nome,
+                        name=canal.get_channel_name(),
                     )
 
     async def exclude_all_channels(

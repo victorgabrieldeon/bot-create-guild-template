@@ -57,6 +57,7 @@ class CreateGuildCog(commands.Cog):
                             f"Tema: {tema}\n"
                             f"Divisória de Canais: {divisoria_canais}\n"
                             f"Divisória de Categorias: {divisoria_categorias}"
+                            f"Usar emojis: {usar_emoji}"
                         )
                     ),
                     accessory=ConfirmCreateServerButton(
