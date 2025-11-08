@@ -56,7 +56,7 @@ class CreateGuildCog(commands.Cog):
                             "E apagar os canais existentes no servidor.\n"
                             f"Tema: {tema}\n"
                             f"Divisória de Canais: {divisoria_canais}\n"
-                            f"Divisória de Categorias: {divisoria_categorias}"
+                            f"Divisória de Categorias: {divisoria_categorias}\n"
                             f"Usar emojis: {usar_emoji}"
                         )
                     ),
