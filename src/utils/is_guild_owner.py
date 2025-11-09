@@ -1,3 +1,4 @@
+import asyncio
 import discord as d
 
 
@@ -9,8 +10,7 @@ def is_guild_owner(interaction: d.Interaction):
     if interaction.user.id == interaction.guild.owner_id:
         return True
 
-    print("User is not the owner of the guild")
-    print(interaction.user.id)
-    print(interaction.guild.owner_id)
-
+    asyncio.create_task(
+        interaction.response.send_message(content="Você não é o dono do servidor.")
+    )
     return False

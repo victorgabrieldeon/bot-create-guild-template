@@ -51,7 +51,7 @@ class CreateServerService:
         - O design deve ser chamativo, bonito e com estética moderna de servidores grandes.
         
         IMPORTANTE:
-        - os nomes de categoria/canais não devem ter decorações
+        - os nomes de categoria/canais não devem ter decorações emojis ou separadores.
 
         Ao final, apresente tudo em **formato organizadinho**, como:
 

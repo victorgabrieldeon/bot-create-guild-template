@@ -17,6 +17,8 @@ class CreateGuildCog(commands.Cog):
     )
 
     @group.command(name="servidor")
+    @d.app_commands.check(not_new_server)
+    @d.app_commands.check(is_guild_owner)
     async def create_guild(
         self,
         interaction: d.Interaction,
@@ -30,18 +32,6 @@ class CreateGuildCog(commands.Cog):
         if not interaction.guild:
             await interaction.edit_original_response(
                 content="Este comando pode ser usado apenas em servidores."
-            )
-            return
-
-        if not_new_server(interaction):
-            await interaction.edit_original_response(
-                content="Este servidor foi criado recentemente."
-            )
-            return
-
-        if not is_guild_owner(interaction):
-            await interaction.edit_original_response(
-                content="Você não é o dono do servidor."
             )
             return
 
